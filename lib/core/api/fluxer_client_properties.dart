@@ -150,7 +150,7 @@ String buildFluxerClientUserAgent({
   String? systemToken,
 }) {
   final String clientName = switch (clientPlatform) {
-    'android' => 'Zuno Android',
+    'android' => 'Zuno Phoenix Android',
     'ios' => 'Zuno iOS',
     'desktop' => 'Zuno Desktop',
     'client' => 'Zuno Client',

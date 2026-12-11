@@ -1,8 +1,8 @@
-name: Build Zuno Android
+name: Build Zuno Phoenix Android
 
 on:
   push:
-    branches: [fluxer-android]
+    branches: [phoenix]
   workflow_dispatch:
 
 permissions:
@@ -59,20 +59,20 @@ jobs:
             --dart-define-from-file=tool/dart_defines/fdroid.json \
             --dart-define=PUSH_PROVIDER=unifiedpush \
             --target-platform android-arm64
-          cp build/app/outputs/flutter-apk/app-stableunifiedpush-release.apk Zuno.apk
-          ls -la Zuno.apk
+          cp build/app/outputs/flutter-apk/app-stableunifiedpush-release.apk ZunoPhoenix.apk
+          ls -la ZunoPhoenix.apk
 
       - name: Upload artifact
         uses: actions/upload-artifact@v4
         with:
-          name: zuno-apk
-          path: Zuno.apk
+          name: zuno-phoenix-apk
+          path: ZunoPhoenix.apk
 
       - name: Publish release
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          TAG="zuno-android-arm64-${{ github.run_number }}"
-          gh release create "$TAG" Zuno.apk --target "${{ github.sha }}" --prerelease --latest=false \
-            --title "Zuno Android (arm64-v8a) build ${{ github.run_number }}" \
+          TAG="zuno-phoenix-fluxer-arm64-${{ github.run_number }}"
+          gh release create "$TAG" ZunoPhoenix.apk --target "${{ github.sha }}" --prerelease --latest=false \
+            --title "Zuno Phoenix Android (arm64-v8a) build ${{ github.run_number }}" \
             --notes "Rebranded fluxerapp/flutter_client (AGPL-3.0). Zuno is based on Fluxer, AGPL-3.0 (https://github.com/fluxerapp/fluxer). Server: https://zunochat-app.onrender.com"

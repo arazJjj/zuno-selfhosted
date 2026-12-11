@@ -57,9 +57,9 @@ FluxerColorTheme buildDarkLegacyColorTheme({double saturationFactor = 1.0}) {
     80,
     0.22,
   );
-  final Color brandPrimary = hsl(242, 70 * saturationFactor, 55);
-  final Color brandSecondary = hsl(242, 60 * saturationFactor, 49);
-  final Color brandPrimaryLight = hsl(242, 100 * saturationFactor, 84);
+  final Color brandPrimary = hsl(8, 65 * saturationFactor, 49);
+  final Color brandSecondary = hsl(8, 60 * saturationFactor, 43);
+  final Color brandPrimaryLight = hsl(8, 100 * saturationFactor, 84);
   final Color brandPrimaryFill = hsl(0, 0, 100);
   final Color statusOnline = hsl(142, 76 * saturationFactor, 40);
   final Color statusIdle = hsl(45, 93 * saturationFactor, 50);
@@ -244,7 +244,7 @@ FluxerColorTheme buildDarkLegacyColorTheme({double saturationFactor = 1.0}) {
   final Color interactiveHover = textPrimary;
   final Color interactiveMuted = fluxerCssColorMixOklab(
     hsl(228, 10 * saturationFactor, 35),
-    hsl(245, 100 * saturationFactor, 80),
+    hsl(8, 100 * saturationFactor, 80),
     0.714286,
   );
   return FluxerColorTheme(

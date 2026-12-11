@@ -18,3 +18,6 @@ Changes (script: `zuno/rebrand_android.py`):
 Source for AGPL §13: this branch.
 
 - device name "Zuno Android"; instance URL hint/placeholder point at zunochat-app.onrender.com; CI builds arm64-v8a only.
+
+## Zuno Phoenix (branch `phoenix`)
+Red edition (#D0422C) of this app: app id `chat.zuno.phoenix2`, label "Zuno Phoenix", device name "Zuno Phoenix Android", brand colour #D0422C in all Flutter themes, red splash and launcher icons from the red mascot, one-time "Welcome to Zuno Phoenix" screen (`lib/features/zuno/phoenix_welcome_gate.dart`). Script: `zuno/rebrand_phoenix.py`.

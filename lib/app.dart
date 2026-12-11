@@ -38,6 +38,7 @@ import 'package:fluxer_app/features/voice/presentation/widgets/call_accessibilit
 import 'package:fluxer_app/features/voice/presentation/widgets/incoming_call_layer.dart';
 import 'package:fluxer_app/features/voice/presentation/widgets/pip/pip_layer.dart';
 import 'package:fluxer_app/features/voice/presentation/widgets/pip/system_pip_view.dart';
+import 'package:fluxer_app/features/zuno/phoenix_welcome_gate.dart';
 import 'package:fluxer_app/l10n/app_locale_provider.dart';
 import 'package:fluxer_app/l10n/fluxer_localizations_delegates.dart';
 import 'package:fluxer_app/l10n/generated/fluxer_localizations.dart';
@@ -157,7 +158,7 @@ class _FluxerAppState extends ConsumerState<FluxerApp> {
                       child: DeclaredAgeRangeLock(
                         child: IncomingVoiceCallLayer(
                           child: VoiceCallAccessibilityLayer(
-                            child: VoicePipLayer(child: child!),
+                            child: PhoenixWelcomeGate(child: VoicePipLayer(child: child!)),
                           ),
                         ),
                       ),
