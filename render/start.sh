@@ -4,6 +4,16 @@ set -e
 : "${APP_URL:?set APP_URL, e.g. https://zuno.onrender.com}"
 : "${MONGODB_URI:?set MONGODB_URI to your MongoDB Atlas connection string}"
 APP_URL="${APP_URL%/}"
+
+# Optional: keep the DB password in its own variable (MONGODB_PASSWORD) and
+# leave it out of MONGODB_URI; it is URL-encoded and inserted here.
+urlencode() { local s="$1" out="" c i; for ((i=0;i<${#s};i++)); do c="${s:i:1}"; case "$c" in [a-zA-Z0-9.~_-]) out+="$c";; *) out+=$(printf '%%%02X' "'$c");; esac; done; printf '%s' "$out"; }
+if [ -n "${MONGODB_PASSWORD:-}" ]; then
+  PW="$(urlencode "$MONGODB_PASSWORD")"
+  # mongodb+srv://user[:anything]@host... -> mongodb+srv://user:PW@host...
+  MONGODB_URI="$(printf '%s' "$MONGODB_URI" | sed -E "s#^(mongodb(\+srv)?://)([^:@/]+)(:[^@/]*)?@#\1\3:${PW}@#")"
+fi
+echo "[zuno] mongo host: $(printf '%s' "$MONGODB_URI" | sed -E 's#^.*@([^/?]+).*#\1#'), user: $(printf '%s' "$MONGODB_URI" | sed -E 's#^mongodb(\+srv)?://([^:@]+).*#\2#'), password set: $([ -n "${MONGODB_PASSWORD:-}" ] && echo separate || echo in-uri)"
 WS_URL="$(echo "$APP_URL" | sed 's#^https://#wss://#; s#^http://#ws://#')"
 HOST="$(echo "$APP_URL" | sed 's#^[a-z]*://##')"
 
