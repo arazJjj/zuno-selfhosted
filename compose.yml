@@ -1,0 +1,257 @@
+# Zuno self-hosted chat. Based on Stoat (stoat.chat) self-hosted v0.16.5, AGPL-3.0.
+# Every image below is multi-arch (amd64 + arm64). zuno-web is built locally.
+# Settings come from the .env file next to this file (written by setup.sh / setup.ps1).
+# Public address: DOMAIN in .env (default zunochat.cv, Caddy gets TLS automatically;
+# fallback <public-ip>.sslip.io; test: localhost).
+name: zuno
+
+services:
+  # MongoDB: Database
+  database:
+    container_name: zuno-database
+    image: docker.io/mongo:8
+    restart: always
+    volumes:
+      - ./data/db:/data/db
+    healthcheck:
+      test: echo 'db.runCommand("ping").ok' | mongosh localhost:27017/test --quiet
+      interval: 10s
+      timeout: 10s
+      retries: 5
+      start_period: 10s
+
+  # Redis: Event message broker & KV store
+  redis:
+    container_name: zuno-redis
+    image: valkey/valkey:9-alpine
+    restart: always
+
+  # RabbitMQ: Internal message broker
+  rabbit:
+    container_name: zuno-rabbit
+    image: docker.io/rabbitmq:4
+    restart: always
+    environment:
+      RABBITMQ_DEFAULT_USER: rabbituser
+      RABBITMQ_DEFAULT_PASS: rabbitpass
+    volumes:
+      - ./data/rabbit:/var/lib/rabbitmq
+    healthcheck:
+      test: rabbitmq-diagnostics -q ping
+      interval: 10s
+      timeout: 10s
+      retries: 3
+      start_period: 20s
+
+  # MinIO: S3-compatible storage server
+  minio:
+    container_name: zuno-minio
+    image: docker.io/pgsty/silo
+    command: server /data
+    volumes:
+      - ./data/minio:/data
+    environment:
+      MINIO_ROOT_USER: minioautumn
+      MINIO_ROOT_PASSWORD: minioautumn
+      MINIO_DOMAIN: minio
+    networks:
+      default:
+        aliases:
+          - revolt-uploads.minio
+          # legacy support:
+          - attachments.minio
+          - avatars.minio
+          - backgrounds.minio
+          - icons.minio
+          - banners.minio
+          - emojis.minio
+    restart: always
+
+  # Caddy: Web server
+  caddy:
+    container_name: zuno-caddy
+    image: docker.io/library/caddy:2
+    restart: always
+    env_file: .env.web
+    ports:
+      - "${ZUNO_HTTP_PORT:-80}:80"
+      - "${ZUNO_HTTPS_PORT:-443}:443"
+      - "${ZUNO_HTTPS_PORT:-443}:443/udp"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile
+      - ./data/caddy-data:/data
+      - ./data/caddy-config:/config
+      - ./zuno.json:/stoat.json:ro
+      - ./assets:/srv/assets
+    networks:
+      default:
+        aliases:
+         - "${ZUNO_DOMAIN_ALIAS:-caddy}"
+
+  # API server
+  api:
+    container_name: zuno-api
+    image: ghcr.io/stoatchat/api:v0.16.5
+    env_file: secrets.env
+    depends_on:
+      database:
+        condition: service_healthy
+      redis:
+        condition: service_started
+      rabbit:
+        condition: service_healthy
+    volumes:
+      - type: bind
+        source: ./Revolt.toml
+        target: /Revolt.toml
+    restart: always
+
+  # Events service
+  events:
+    container_name: zuno-events
+    image: ghcr.io/stoatchat/events:v0.16.5
+    env_file: secrets.env
+    depends_on:
+      database:
+        condition: service_healthy
+      redis:
+        condition: service_started
+    volumes:
+      - type: bind
+        source: ./Revolt.toml
+        target: /Revolt.toml
+    restart: always
+
+  # File server
+  autumn:
+    container_name: zuno-autumn
+    image: ghcr.io/stoatchat/file-server:v0.16.5
+    env_file: secrets.env
+    depends_on:
+      database:
+        condition: service_healthy
+      createbuckets:
+        condition: service_started
+    volumes:
+      - type: bind
+        source: ./Revolt.toml
+        target: /Revolt.toml
+    restart: always
+
+  # Metadata and image proxy
+  january:
+    container_name: zuno-january
+    image: ghcr.io/stoatchat/proxy:v0.16.5
+    env_file: secrets.env
+    volumes:
+      - type: bind
+        source: ./Revolt.toml
+        target: /Revolt.toml
+    restart: always
+
+  # Tenor proxy
+  gifbox:
+    container_name: zuno-gifbox
+    image: ghcr.io/stoatchat/gifbox:v0.16.5
+    env_file: secrets.env
+    volumes:
+      - type: bind
+        source: ./Revolt.toml
+        target: /Revolt.toml
+    restart: always
+
+  # Regular task daemon
+  crond:
+    container_name: zuno-crond
+    image: ghcr.io/stoatchat/crond:v0.16.5
+    env_file: secrets.env
+    depends_on:
+      database:
+        condition: service_healthy
+      minio:
+        condition: service_started
+    volumes:
+      - type: bind
+        source: ./Revolt.toml
+        target: /Revolt.toml
+    restart: always
+
+  # Push notification daemon
+  pushd:
+    container_name: zuno-pushd
+    image: ghcr.io/stoatchat/pushd:v0.16.5
+    env_file: secrets.env
+    depends_on:
+      database:
+        condition: service_healthy
+      redis:
+        condition: service_started
+      rabbit:
+        condition: service_healthy
+    volumes:
+      - type: bind
+        source: ./Revolt.toml
+        target: /Revolt.toml
+    restart: always
+
+   # Voice ingress daemon
+  voice-ingress:
+    container_name: zuno-voice-ingress
+    image: ghcr.io/stoatchat/voice-ingress:v0.16.5
+    env_file: secrets.env
+    restart: always
+    depends_on:
+      database:
+        condition: service_healthy
+      rabbit:
+        condition: service_healthy
+    volumes:
+      - type: bind
+        source: ./Revolt.toml
+        target: /Revolt.toml
+
+  livekit:
+    container_name: zuno-livekit
+    image: ghcr.io/stoatchat/livekit-server:v1.9.14
+    depends_on:
+      redis:
+        condition: service_started
+    command: --config /etc/livekit.yml
+    ports:
+      - "7881:7881"
+      - "50000-50100:50000-50100/udp"
+    restart: always
+    volumes:
+      - type: bind
+        source: ./livekit.yml
+        target: /etc/livekit.yml
+
+  # Create buckets for minio.
+  createbuckets:
+    container_name: zuno-createbuckets
+    image: docker.io/pgsty/mc
+    depends_on:
+      - minio
+    entrypoint: >
+      /bin/sh -c "
+      while ! /usr/bin/mc ready minio; do
+        /usr/bin/mc alias set minio http://minio:9000 minioautumn minioautumn;
+        echo 'Waiting minio...' && sleep 1;
+      done;
+      /usr/bin/mc mb minio/revolt-uploads;
+      exit 0;
+      "
+
+  # Web App
+  # Zuno web app: rebranded Stoat for Web (for-web @ 7e46da7), built locally.
+  # LOGO=clyde (default) or LOGO=chat picks the logo set at build time.
+  web:
+    container_name: zuno-web
+    image: zuno-web:${LOGO:-clyde}
+    build:
+      context: ./zuno-web
+      args:
+        LOGO: ${LOGO:-clyde}
+        NPM_REGISTRY: ${NPM_REGISTRY:-https://registry.npmjs.org/}
+    restart: always
+    env_file: .env.web
