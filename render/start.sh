@@ -47,6 +47,6 @@ lavinmq --data-dir /var/lib/lavinmq --bind 127.0.0.1 --http-port 15672 >/tmp/lav
 for i in $(seq 1 30); do (echo > /dev/tcp/127.0.0.1/5672) 2>/dev/null && break; sleep 1; done
 
 cd /
-(while true; do ROCKET_ADDRESS=127.0.0.1 ROCKET_PORT=14702 revolt-delta; echo "api exited, restarting"; sleep 3; done) &
-(while true; do revolt-bonfire; echo "events exited, restarting"; sleep 3; done) &
+(while true; do LD_LIBRARY_PATH=/opt/zuno-lib ROCKET_ADDRESS=127.0.0.1 ROCKET_PORT=14702 revolt-delta; echo "api exited, restarting"; sleep 3; done) &
+(while true; do LD_LIBRARY_PATH=/opt/zuno-lib revolt-bonfire; echo "events exited, restarting"; sleep 3; done) &
 exec caddy run --config /etc/zuno/Caddyfile --adapter caddyfile
