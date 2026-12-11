@@ -1,0 +1,43 @@
+import 'dart:async';
+
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:fluxer_app/features/channels/domain/channel.dart';
+import 'package:fluxer_app/features/mature_content/providers/agreements_provider.dart';
+import 'package:fluxer_app/features/threads/presentation/browser_sheet.dart';
+import 'package:fluxer_app/features/threads/presentation/members_sheet.dart';
+import 'package:fluxer_app/features/ui/ui.dart';
+import 'package:fluxer_app/l10n/generated/fluxer_localizations.dart';
+import 'package:fluxer_app/material_ui.dart';
+import 'package:fluxer_app/shared/icons/phosphor.dart';
+
+bool showsThreadHeaderActions(Channel? channel) =>
+    channel != null &&
+    (isTextThreadParentType(channel.type) || channel.isThread);
+
+class ThreadHeaderMobileButton extends ConsumerWidget {
+  const ThreadHeaderMobileButton({required this.channel, super.key});
+
+  final Channel channel;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    if (!showsThreadHeaderActions(channel) ||
+        watchMatureContentGateUp(ref, channel.id)) {
+      return const SizedBox.shrink();
+    }
+    final FluxerLocalizations l10n = FluxerLocalizations.of(context);
+    final bool isThread = channel.isThread;
+    return FluxerButton.circle(
+      icon: isThread ? PhosphorIconsFill.users : PhosphorIconsFill.chatsCircle,
+      variant: FluxerButtonVariant.secondary,
+      size: FluxerButtonSize.small,
+      iconSize: 20,
+      semanticLabel: isThread ? l10n.threadMembers : l10n.threadBrowserTitle,
+      onPressed: () => unawaited(
+        isThread
+            ? showThreadMembersSheet(context, channel)
+            : showThreadBrowserSheet(context, ref, channel),
+      ),
+    );
+  }
+}

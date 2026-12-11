@@ -1,0 +1,77 @@
+name: Build Zuno Android (Fluxer edition)
+
+on:
+  push:
+    branches: [fluxer-android]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 150
+    steps:
+      - name: Free disk space
+        run: |
+          sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/.ghcup /usr/local/share/boost /opt/hostedtoolcache/CodeQL /usr/local/lib/android/sdk/ndk/2* || true
+          df -h /
+
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          submodules: recursive
+          fetch-depth: 1
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Set up Flutter
+        uses: axi92/flutter-action@72633a794ba0b23276fa4fc465a6cacb758a90c5
+        with:
+          channel: stable
+          flutter-version: 3.50.2
+
+      - name: Install Rust
+        run: |
+          curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y --profile minimal --default-toolchain 1.98.1
+          echo "$HOME/.cargo/bin" >> "$GITHUB_PATH"
+
+      - name: Configure OSS build (no Firebase, no Google Play services)
+        run: |
+          dart tool/configure_build.dart --profile=oss
+          rustup target add aarch64-linux-android armv7-linux-androideabi x86_64-linux-android
+          (cd fluxer && rustup toolchain install && rustup target add aarch64-linux-android armv7-linux-androideabi x86_64-linux-android)
+          flutter config --enable-native-assets
+          bash tool/apply_macos_pub_overrides.sh
+          printf '%s\n' '  passkeys_android:' '    path: packages/passkeys_android_fdroid' >> pubspec_overrides.yaml
+          flutter pub get
+          dart run build_runner build
+
+      - name: Build signed release APK
+        run: |
+          flutter build apk --release --flavor stableUnifiedpush \
+            --build-name 2026.12.200 --build-number ${{ github.run_number }} \
+            --dart-define-from-file=tool/dart_defines/fdroid.json \
+            --dart-define=PUSH_PROVIDER=unifiedpush
+          cp build/app/outputs/flutter-apk/app-stableunifiedpush-release.apk zuno-fluxer.apk
+          ls -la zuno-fluxer.apk
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: zuno-fluxer-apk
+          path: zuno-fluxer.apk
+
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG="zuno-fluxer-android-${{ github.run_number }}"
+          gh release create "$TAG" zuno-fluxer.apk --target "${{ github.sha }}" --prerelease --latest=false \
+            --title "Zuno (Fluxer edition) Android build ${{ github.run_number }}" \
+            --notes "Rebranded fluxerapp/flutter_client (AGPL-3.0). Server: https://zuno-fluxer.onrender.com"

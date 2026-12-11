@@ -1,0 +1,18 @@
+enum NagbarType {
+  corruptedInstallation,
+  scheduledMaintenance,
+  unclaimedAccount,
+  emailVerification,
+  accountLimited,
+  premiumExpired,
+  premiumGracePeriod,
+  voiceSessionRestore,
+  premiumOnboarding,
+  giftInventory,
+  visionaryMfa,
+  pushNotification,
+  linuxInputAccess,
+  desktopDownload,
+  softwareEncoder,
+  streamerMode,
+}
