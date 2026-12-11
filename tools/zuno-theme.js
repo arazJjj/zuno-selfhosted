@@ -1,4 +1,4 @@
-/* Zuno brand runtime: edition switch (Zuno blue default / __ALTNAME__), icon swaps, welcome popup,
+/* Zuno brand runtime: colours, icon swaps, credit line. No reload needed.
    AGPL credit line. No reload needed: everything is CSS variables + attribute swaps. */
 (() => {
   const HAS_ALT = __HAS_ALT__, ALT = "__ALTNAME__", KEY = "zuno:edition";

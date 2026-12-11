@@ -1,4 +1,4 @@
-/* Zuno brand layer over the prebuilt Fluxer UI. Default edition: Zuno (blue). Alt edition: phoenix. */
+/* Zuno brand layer. */
 html{--zuno-brand:#1AC6FF;--zuno-logo-bg:#1AC6FF;
   --instance-brand-primary:#1AC6FF!important;--instance-brand-secondary:#0F9FD3!important;
   --instance-brand-primary-light:#A9EAFF!important;--instance-brand-primary-foreground:#1AC6FF!important}
