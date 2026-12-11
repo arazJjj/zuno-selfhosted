@@ -13166,11 +13166,11 @@ class FluxerLocalizationsEl extends FluxerLocalizations {
 
   @override
   String get instanceUrlPlaceholder =>
-      'Εισαγάγετε διεύθυνση URL παρουσίας (π.χ. fluxer.com)';
+      'Εισαγάγετε διεύθυνση URL παρουσίας (π.χ. zunochat-app.onrender.com)';
 
   @override
   String get instanceUrlHelper =>
-      'Χρησιμοποιήστε το fluxer.com για την επίσημη παρουσία ή την ακριβή διεύθυνση URL μιας αυτο-φιλοξενούμενης παρουσίας.';
+      'Χρησιμοποιήστε το zunochat-app.onrender.com για την επίσημη παρουσία ή την ακριβή διεύθυνση URL μιας αυτο-φιλοξενούμενης παρουσίας.';
 
   @override
   String get resetToDefaultInstance => 'Επαναφορά στο Zuno';

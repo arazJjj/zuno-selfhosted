@@ -12930,11 +12930,11 @@ class FluxerLocalizationsAr extends FluxerLocalizations {
   String get instanceUrlLabel => 'عنوان URL للمثيل';
 
   @override
-  String get instanceUrlPlaceholder => 'أدخل عنوان URL للمثيل (مثل fluxer.com)';
+  String get instanceUrlPlaceholder => 'أدخل عنوان URL للمثيل (مثل zunochat-app.onrender.com)';
 
   @override
   String get instanceUrlHelper =>
-      'استخدم fluxer.com للمثيل الرسمي، أو عنوان URL الدقيق لمثيل مستضاف ذاتيًا.';
+      'استخدم zunochat-app.onrender.com للمثيل الرسمي، أو عنوان URL الدقيق لمثيل مستضاف ذاتيًا.';
 
   @override
   String get resetToDefaultInstance => 'إعادة الضبط إلى Zuno';

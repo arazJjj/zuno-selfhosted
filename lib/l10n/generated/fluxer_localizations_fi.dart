@@ -13019,11 +13019,11 @@ class FluxerLocalizationsFi extends FluxerLocalizations {
 
   @override
   String get instanceUrlPlaceholder =>
-      'Syötä instanssin URL (esim. fluxer.com)';
+      'Syötä instanssin URL (esim. zunochat-app.onrender.com)';
 
   @override
   String get instanceUrlHelper =>
-      'Käytä virallisen instanssin osoitetta fluxer.com tai itse ylläpidetyn instanssin tarkkaa URL-osoitetta.';
+      'Käytä virallisen instanssin osoitetta zunochat-app.onrender.com tai itse ylläpidetyn instanssin tarkkaa URL-osoitetta.';
 
   @override
   String get resetToDefaultInstance => 'Nollaa Zunoiin';

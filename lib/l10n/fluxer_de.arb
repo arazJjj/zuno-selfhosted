@@ -6271,11 +6271,11 @@
     "@instanceUrlLabel": {
         "description": "Label for the self-hosted instance URL input on the login screen."
     },
-    "instanceUrlPlaceholder": "Instanz-URL eingeben (z. B. fluxer.com)",
+    "instanceUrlPlaceholder": "Instanz-URL eingeben (z. B. zunochat-app.onrender.com)",
     "@instanceUrlPlaceholder": {
         "description": "Placeholder for the self-hosted instance URL input."
     },
-    "instanceUrlHelper": "Nutze fluxer.com für die offizielle Instanz oder die genaue URL einer selbst gehosteten Instanz.",
+    "instanceUrlHelper": "Nutze zunochat-app.onrender.com für die offizielle Instanz oder die genaue URL einer selbst gehosteten Instanz.",
     "@instanceUrlHelper": {
         "description": "Helper text explaining official vs self-hosted instance URLs."
     },

@@ -12505,11 +12505,11 @@ class FluxerLocalizationsJa extends FluxerLocalizations {
   String get instanceUrlLabel => 'インスタンスURL';
 
   @override
-  String get instanceUrlPlaceholder => 'インスタンスURLを入力 (例: fluxer.com)';
+  String get instanceUrlPlaceholder => 'インスタンスURLを入力 (例: zunochat-app.onrender.com)';
 
   @override
   String get instanceUrlHelper =>
-      '公式インスタンスにはfluxer.comを、セルフホスト型インスタンスには正確なURLを使用してください。';
+      '公式インスタンスにはzunochat-app.onrender.comを、セルフホスト型インスタンスには正確なURLを使用してください。';
 
   @override
   String get resetToDefaultInstance => 'Zunoにリセット';

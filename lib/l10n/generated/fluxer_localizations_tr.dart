@@ -13010,11 +13010,11 @@ class FluxerLocalizationsTr extends FluxerLocalizations {
   String get instanceUrlLabel => 'Sunucu URL\'si';
 
   @override
-  String get instanceUrlPlaceholder => 'Sunucu URL\'sini gir (ör. fluxer.com)';
+  String get instanceUrlPlaceholder => 'Sunucu URL\'sini gir (ör. zunochat-app.onrender.com)';
 
   @override
   String get instanceUrlHelper =>
-      'Resmi sunucu için fluxer.com\'u veya kendi barındırdığın bir sunucunun tam URL\'sini kullan.';
+      'Resmi sunucu için zunochat-app.onrender.com\'u veya kendi barındırdığın bir sunucunun tam URL\'sini kullan.';
 
   @override
   String get resetToDefaultInstance => 'Zuno\'a sıfırla';

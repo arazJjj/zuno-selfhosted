@@ -13127,11 +13127,11 @@ class FluxerLocalizationsBg extends FluxerLocalizations {
 
   @override
   String get instanceUrlPlaceholder =>
-      'Въведете URL на инстанцията (напр. fluxer.com)';
+      'Въведете URL на инстанцията (напр. zunochat-app.onrender.com)';
 
   @override
   String get instanceUrlHelper =>
-      'Използвайте fluxer.com за официалния инстанс или точния URL адрес на самохостван инстанс.';
+      'Използвайте zunochat-app.onrender.com за официалния инстанс или точния URL адрес на самохостван инстанс.';
 
   @override
   String get resetToDefaultInstance => 'Възстановяване до Zuno';

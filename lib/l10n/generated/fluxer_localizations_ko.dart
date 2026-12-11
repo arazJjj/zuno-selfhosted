@@ -12489,11 +12489,11 @@ class FluxerLocalizationsKo extends FluxerLocalizations {
   String get instanceUrlLabel => '인스턴스 URL';
 
   @override
-  String get instanceUrlPlaceholder => '인스턴스 URL 입력 (예: fluxer.com)';
+  String get instanceUrlPlaceholder => '인스턴스 URL 입력 (예: zunochat-app.onrender.com)';
 
   @override
   String get instanceUrlHelper =>
-      '공식 인스턴스에는 fluxer.com을 사용하거나 자체 호스팅 인스턴스의 정확한 URL을 사용하세요.';
+      '공식 인스턴스에는 zunochat-app.onrender.com을 사용하거나 자체 호스팅 인스턴스의 정확한 URL을 사용하세요.';
 
   @override
   String get resetToDefaultInstance => 'Zuno로 재설정';

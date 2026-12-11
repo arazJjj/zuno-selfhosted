@@ -150,11 +150,11 @@ String buildFluxerClientUserAgent({
   String? systemToken,
 }) {
   final String clientName = switch (clientPlatform) {
-    'android' => 'Fluxer Android',
-    'ios' => 'Fluxer iOS',
-    'desktop' => 'Fluxer Oxygen',
-    'client' => 'Fluxer Client',
-    _ => 'Fluxer Client',
+    'android' => 'Zuno Android',
+    'ios' => 'Zuno iOS',
+    'desktop' => 'Zuno Desktop',
+    'client' => 'Zuno Client',
+    _ => 'Zuno Client',
   };
   final String? version = normalizeOptionalString(clientVersion);
   final String? channel = normalizeOptionalString(releaseChannel);

@@ -13110,11 +13110,11 @@ class FluxerLocalizationsHu extends FluxerLocalizations {
 
   @override
   String get instanceUrlPlaceholder =>
-      'Add meg a példány URL-jét (pl. fluxer.com)';
+      'Add meg a példány URL-jét (pl. zunochat-app.onrender.com)';
 
   @override
   String get instanceUrlHelper =>
-      'Használd a fluxer.com címet a hivatalos példányhoz, vagy egy saját üzemeltetésű példány pontos URL-jét.';
+      'Használd a zunochat-app.onrender.com címet a hivatalos példányhoz, vagy egy saját üzemeltetésű példány pontos URL-jét.';
 
   @override
   String get resetToDefaultInstance => 'Visszaállítás Zuno-re';

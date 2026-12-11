@@ -144,7 +144,7 @@ android {
     }
 
     defaultConfig {
-        applicationId = "chat.zuno.fluxer"
+        applicationId = "chat.zuno.app2"
         minSdk = flutter.minSdkVersion
         targetSdk = flutter.targetSdkVersion
         versionCode = flutter.versionCode

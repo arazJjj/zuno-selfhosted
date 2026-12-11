@@ -1,8 +1,8 @@
 abstract final class InstanceConstants {
   static const int apiCodeVersion = 1;
-  static const String defaultApiBaseUrl = 'https://zuno-fluxer.onrender.com/api/v1';
-  static const String defaultGatewayUrl = 'wss://zuno-fluxer.onrender.com/gateway';
-  static const String defaultInstanceInputUrl = 'zuno-fluxer.onrender.com';
+  static const String defaultApiBaseUrl = 'https://zunochat-app.onrender.com/api/v1';
+  static const String defaultGatewayUrl = 'wss://zunochat-app.onrender.com/gateway';
+  static const String defaultInstanceInputUrl = 'zunochat-app.onrender.com';
   static const String canaryApiBaseUrl = 'https://canary.fluxer.com/api/v1';
   static const String canaryInstanceInputUrl = 'canary.fluxer.com';
   static const String defaultTermsUrl = 'https://fluxer.com/terms';

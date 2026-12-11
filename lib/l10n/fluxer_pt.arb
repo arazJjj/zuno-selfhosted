@@ -6309,7 +6309,7 @@
     "@instanceUrlLabel": {
         "description": "Label for the self-hosted instance URL input on the login screen."
     },
-    "instanceUrlPlaceholder": "Digite a URL da instância (ex: fluxer.com)",
+    "instanceUrlPlaceholder": "Digite a URL da instância (ex: zunochat-app.onrender.com)",
     "@instanceUrlPlaceholder": {
         "description": "Placeholder for the self-hosted instance URL input."
     },
@@ -15169,7 +15169,7 @@
             }
         }
     },
-    "instanceUrlHelper": "Use fluxer.com para a instância oficial ou a URL exata de uma instância auto-hospedada.",
+    "instanceUrlHelper": "Use zunochat-app.onrender.com para a instância oficial ou a URL exata de uma instância auto-hospedada.",
     "@instanceUrlHelper": {
         "description": "Helper text explaining official vs self-hosted instance URLs."
     },

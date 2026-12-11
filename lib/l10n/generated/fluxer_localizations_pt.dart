@@ -13086,11 +13086,11 @@ class FluxerLocalizationsPt extends FluxerLocalizations {
 
   @override
   String get instanceUrlPlaceholder =>
-      'Digite a URL da instância (ex: fluxer.com)';
+      'Digite a URL da instância (ex: zunochat-app.onrender.com)';
 
   @override
   String get instanceUrlHelper =>
-      'Use fluxer.com para a instância oficial ou a URL exata de uma instância auto-hospedada.';
+      'Use zunochat-app.onrender.com para a instância oficial ou a URL exata de uma instância auto-hospedada.';
 
   @override
   String get resetToDefaultInstance => 'Redefinir para Zuno';
@@ -34094,11 +34094,11 @@ class FluxerLocalizationsPtBr extends FluxerLocalizationsPt {
 
   @override
   String get instanceUrlPlaceholder =>
-      'Digite a URL da instância (ex: fluxer.com)';
+      'Digite a URL da instância (ex: zunochat-app.onrender.com)';
 
   @override
   String get instanceUrlHelper =>
-      'Use fluxer.com para a instância oficial ou a URL exata de uma instância auto-hospedada.';
+      'Use zunochat-app.onrender.com para a instância oficial ou a URL exata de uma instância auto-hospedada.';
 
   @override
   String get resetToDefaultInstance => 'Redefinir para Zuno';

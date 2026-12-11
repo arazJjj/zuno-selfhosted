@@ -13122,11 +13122,11 @@ class FluxerLocalizationsLt extends FluxerLocalizations {
 
   @override
   String get instanceUrlPlaceholder =>
-      'Įveskite instance URL (pvz., fluxer.com)';
+      'Įveskite instance URL (pvz., zunochat-app.onrender.com)';
 
   @override
   String get instanceUrlHelper =>
-      'Naudokite fluxer.com oficialiam egzemplioriui arba tikslų savarankiškai priglobto egzemplioriaus URL.';
+      'Naudokite zunochat-app.onrender.com oficialiam egzemplioriui arba tikslų savarankiškai priglobto egzemplioriaus URL.';
 
   @override
   String get resetToDefaultInstance => 'Atstatyti į Zuno';

@@ -12973,11 +12973,11 @@ class FluxerLocalizationsHi extends FluxerLocalizations {
 
   @override
   String get instanceUrlPlaceholder =>
-      'इंस्टेंस यूआरएल दर्ज करें (जैसे fluxer.com)';
+      'इंस्टेंस यूआरएल दर्ज करें (जैसे zunochat-app.onrender.com)';
 
   @override
   String get instanceUrlHelper =>
-      'आधिकारिक इंस्टेंस के लिए fluxer.com का उपयोग करें, या स्वयं-होस्ट किए गए इंस्टेंस का सटीक URL उपयोग करें।';
+      'आधिकारिक इंस्टेंस के लिए zunochat-app.onrender.com का उपयोग करें, या स्वयं-होस्ट किए गए इंस्टेंस का सटीक URL उपयोग करें।';
 
   @override
   String get resetToDefaultInstance => 'Zuno पर रीसेट करें';

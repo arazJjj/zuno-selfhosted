@@ -11906,11 +11906,11 @@
     "@instanceUrlLabel": {
         "description": "Label for the self-hosted instance URL input on the login screen."
     },
-    "instanceUrlPlaceholder": "Въведете URL на инстанцията (напр. fluxer.com)",
+    "instanceUrlPlaceholder": "Въведете URL на инстанцията (напр. zunochat-app.onrender.com)",
     "@instanceUrlPlaceholder": {
         "description": "Placeholder for the self-hosted instance URL input."
     },
-    "instanceUrlHelper": "Използвайте fluxer.com за официалния инстанс или точния URL адрес на самохостван инстанс.",
+    "instanceUrlHelper": "Използвайте zunochat-app.onrender.com за официалния инстанс или точния URL адрес на самохостван инстанс.",
     "@instanceUrlHelper": {
         "description": "Helper text explaining official vs self-hosted instance URLs."
     },

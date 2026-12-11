@@ -12999,11 +12999,11 @@ class FluxerLocalizationsVi extends FluxerLocalizations {
 
   @override
   String get instanceUrlPlaceholder =>
-      'Nhập URL của máy chủ (ví dụ: fluxer.com)';
+      'Nhập URL của máy chủ (ví dụ: zunochat-app.onrender.com)';
 
   @override
   String get instanceUrlHelper =>
-      'Sử dụng fluxer.com cho máy chủ chính thức hoặc URL chính xác của máy chủ tự lưu trữ.';
+      'Sử dụng zunochat-app.onrender.com cho máy chủ chính thức hoặc URL chính xác của máy chủ tự lưu trữ.';
 
   @override
   String get resetToDefaultInstance => 'Đặt lại về Zuno';

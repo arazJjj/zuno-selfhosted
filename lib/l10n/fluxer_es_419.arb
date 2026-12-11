@@ -6255,7 +6255,7 @@
     "@instanceUrlLabel": {
         "description": "Label for the self-hosted instance URL input on the login screen."
     },
-    "instanceUrlPlaceholder": "fluxer.com",
+    "instanceUrlPlaceholder": "zunochat-app.onrender.com",
     "@instanceUrlPlaceholder": {
         "description": "Placeholder for the self-hosted instance URL input."
     },
@@ -16000,7 +16000,7 @@
     "@savedMessagesRemovedToast": {
         "description": "Toast confirming a message bookmark was removed."
     },
-    "instanceUrlHelper": "Usa fluxer.com para la instancia oficial o la URL exacta de una instancia propia.",
+    "instanceUrlHelper": "Usa zunochat-app.onrender.com para la instancia oficial o la URL exacta de una instancia propia.",
     "@instanceUrlHelper": {
         "description": "Helper text explaining official vs self-hosted instance URLs."
     },

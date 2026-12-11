@@ -13102,11 +13102,11 @@ class FluxerLocalizationsRo extends FluxerLocalizations {
 
   @override
   String get instanceUrlPlaceholder =>
-      'Introdu adresa URL a instanței (ex. fluxer.com)';
+      'Introdu adresa URL a instanței (ex. zunochat-app.onrender.com)';
 
   @override
   String get instanceUrlHelper =>
-      'Folosește fluxer.com pentru instanța oficială sau URL-ul exact al unei instanțe auto-găzduite.';
+      'Folosește zunochat-app.onrender.com pentru instanța oficială sau URL-ul exact al unei instanțe auto-găzduite.';
 
   @override
   String get resetToDefaultInstance => 'Resetează la Zuno';

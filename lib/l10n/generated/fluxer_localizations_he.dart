@@ -12834,11 +12834,11 @@ class FluxerLocalizationsHe extends FluxerLocalizations {
 
   @override
   String get instanceUrlPlaceholder =>
-      'הזן כתובת URL של מופע (לדוגמה, fluxer.com)';
+      'הזן כתובת URL של מופע (לדוגמה, zunochat-app.onrender.com)';
 
   @override
   String get instanceUrlHelper =>
-      'השתמש ב-fluxer.com עבור המופע הרשמי, או בכתובת ה-URL המדויקת של מופע באירוח עצמי.';
+      'השתמש ב-zunochat-app.onrender.com עבור המופע הרשמי, או בכתובת ה-URL המדויקת של מופע באירוח עצמי.';
 
   @override
   String get resetToDefaultInstance => 'אפס ל-Zuno';

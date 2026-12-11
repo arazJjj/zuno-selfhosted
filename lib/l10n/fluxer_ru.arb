@@ -6271,11 +6271,11 @@
     "@instanceUrlLabel": {
         "description": "Label for the self-hosted instance URL input on the login screen."
     },
-    "instanceUrlPlaceholder": "Введите URL экземпляра (например, fluxer.com)",
+    "instanceUrlPlaceholder": "Введите URL экземпляра (например, zunochat-app.onrender.com)",
     "@instanceUrlPlaceholder": {
         "description": "Placeholder for the self-hosted instance URL input."
     },
-    "instanceUrlHelper": "Используйте fluxer.com для официального экземпляра или точный URL самостоятельно размещённого экземпляра.",
+    "instanceUrlHelper": "Используйте zunochat-app.onrender.com для официального экземпляра или точный URL самостоятельно размещённого экземпляра.",
     "@instanceUrlHelper": {
         "description": "Helper text explaining official vs self-hosted instance URLs."
     },

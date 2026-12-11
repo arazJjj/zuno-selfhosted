@@ -13231,11 +13231,11 @@ class FluxerLocalizationsBe extends FluxerLocalizations {
   String get instanceUrlLabel => 'URL экзэмпляра';
 
   @override
-  String get instanceUrlPlaceholder => 'fluxer.com';
+  String get instanceUrlPlaceholder => 'zunochat-app.onrender.com';
 
   @override
   String get instanceUrlHelper =>
-      'Для афіцыйнага экзэмпляра ўвядзіце fluxer.com, а для ўласнага — дакладны URL экзэмпляра.';
+      'Для афіцыйнага экзэмпляра ўвядзіце zunochat-app.onrender.com, а для ўласнага — дакладны URL экзэмпляра.';
 
   @override
   String get resetToDefaultInstance => 'Вярнуць Zuno';

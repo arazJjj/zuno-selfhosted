@@ -13059,11 +13059,11 @@ class FluxerLocalizationsCs extends FluxerLocalizations {
 
   @override
   String get instanceUrlPlaceholder =>
-      'Zadejte URL instance (např. fluxer.com)';
+      'Zadejte URL instance (např. zunochat-app.onrender.com)';
 
   @override
   String get instanceUrlHelper =>
-      'Použijte fluxer.com pro oficiální instanci nebo přesnou URL instance hostované na vlastním serveru.';
+      'Použijte zunochat-app.onrender.com pro oficiální instanci nebo přesnou URL instance hostované na vlastním serveru.';
 
   @override
   String get resetToDefaultInstance => 'Obnovit na Zuno';

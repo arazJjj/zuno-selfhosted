@@ -13149,11 +13149,11 @@ class FluxerLocalizationsEs extends FluxerLocalizations {
 
   @override
   String get instanceUrlPlaceholder =>
-      'Introduce la URL de la instancia (p. ej., fluxer.com)';
+      'Introduce la URL de la instancia (p. ej., zunochat-app.onrender.com)';
 
   @override
   String get instanceUrlHelper =>
-      'Usa fluxer.com para la instancia oficial o la URL exacta de una instancia autohospedada.';
+      'Usa zunochat-app.onrender.com para la instancia oficial o la URL exacta de una instancia autohospedada.';
 
   @override
   String get resetToDefaultInstance => 'Restablecer a Zuno';
@@ -34235,11 +34235,11 @@ class FluxerLocalizationsEs419 extends FluxerLocalizationsEs {
   String get instanceUrlLabel => 'URL de la instancia';
 
   @override
-  String get instanceUrlPlaceholder => 'fluxer.com';
+  String get instanceUrlPlaceholder => 'zunochat-app.onrender.com';
 
   @override
   String get instanceUrlHelper =>
-      'Usa fluxer.com para la instancia oficial o la URL exacta de una instancia propia.';
+      'Usa zunochat-app.onrender.com para la instancia oficial o la URL exacta de una instancia propia.';
 
   @override
   String get resetToDefaultInstance => 'Restablecer a Zuno';

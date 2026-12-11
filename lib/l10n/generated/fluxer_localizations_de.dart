@@ -13140,11 +13140,11 @@ class FluxerLocalizationsDe extends FluxerLocalizations {
 
   @override
   String get instanceUrlPlaceholder =>
-      'Instanz-URL eingeben (z. B. fluxer.com)';
+      'Instanz-URL eingeben (z. B. zunochat-app.onrender.com)';
 
   @override
   String get instanceUrlHelper =>
-      'Nutze fluxer.com für die offizielle Instanz oder die genaue URL einer selbst gehosteten Instanz.';
+      'Nutze zunochat-app.onrender.com für die offizielle Instanz oder die genaue URL einer selbst gehosteten Instanz.';
 
   @override
   String get resetToDefaultInstance => 'Auf Zuno zurücksetzen';
