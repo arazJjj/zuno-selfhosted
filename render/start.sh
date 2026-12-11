@@ -43,10 +43,15 @@ find /srv/web -type f \( -name '*.js' -o -name '*.html' \) -exec sed -i \
 
 redis-server --save "" --appendonly no --maxmemory 32mb --daemonize yes
 mkdir -p /var/lib/lavinmq
-lavinmq --data-dir /var/lib/lavinmq --bind 127.0.0.1 --http-port 15672 >/tmp/lavinmq.log 2>&1 &
-for i in $(seq 1 30); do (echo > /dev/tcp/127.0.0.1/5672) 2>/dev/null && break; sleep 1; done
+(lavinmq --data-dir /var/lib/lavinmq --bind 127.0.0.1 --http-port 15672 2>&1 | sed -u 's/^/[lavinmq] /') &
+RABBIT=down
+for i in $(seq 1 60); do (echo > /dev/tcp/127.0.0.1/5672) 2>/dev/null && RABBIT=up && break; sleep 1; done
+echo "[zuno] rabbit on 5672: $RABBIT"
+(echo > /dev/tcp/127.0.0.1/6379) 2>/dev/null && echo "[zuno] redis up" || echo "[zuno] redis DOWN"
+export RUST_LOG="${RUST_LOG:-info}"
 
 cd /
-(while true; do LD_LIBRARY_PATH=/opt/zuno-lib ROCKET_ADDRESS=127.0.0.1 ROCKET_PORT=14702 revolt-delta; echo "api exited, restarting"; sleep 3; done) &
+(while true; do LD_LIBRARY_PATH=/opt/zuno-lib ROCKET_ADDRESS=127.0.0.1 ROCKET_PORT=14702 revolt-delta 2>&1 | sed -u "s/^/[api] /"; echo "api exited, restarting"; sleep 3; done) &
+(for i in $(seq 1 120); do (echo > /dev/tcp/127.0.0.1/14702) 2>/dev/null && echo "[zuno] api listening on 14702 after ${i}x5s" && break; sleep 5; done; echo "[zuno] api port check done") &
 (while true; do LD_LIBRARY_PATH=/opt/zuno-lib revolt-bonfire; echo "events exited, restarting"; sleep 3; done) &
 exec caddy run --config /etc/zuno/Caddyfile --adapter caddyfile
