@@ -1,26 +1,25 @@
-# Zuno (Fluxer edition) — server + web
+# Zuno — server + web
 
-Zuno is a rebranded deployment of **Fluxer**, a free and open source chat app
-(https://github.com/fluxerapp/fluxer), licensed **AGPL-3.0-or-later**.
-Fluxer is made by Fluxer Platform AB and its contributors; all credit for the
-software goes to them. Fluxer artwork is CC BY-SA; Zuno replaces the logos with
-its own mascot icon.
+Zuno is a free chat app for friends, groups and communities: servers, channels, DMs,
+roles and moderation, in the browser and on Android.
+
+Zuno is based on Fluxer, AGPL-3.0 — source: https://github.com/arazJjj/zuno-selfhosted/tree/fluxer
 
 ## What is in this branch
-- `Dockerfile` — uses the **official prebuilt image** `ghcr.io/fluxerapp/fluxer:2026.1211.21323`
-  unchanged, and only copies rebranded web files over `/opt/fluxer/current/app/static`.
-- `static/` — the changed built files: user-visible "Fluxer" text → "Zuno"
-  (identifiers, `X-Fluxer-*` headers and the legal name "Fluxer Platform AB" kept),
-  fixed SRI hashes, fresh `.br` files, Zuno icons.
-- `tools/rebrand.py` + `tools/icons/` — the script that produced `static/` from the
-  release's `app/static` (`fluxer-2026.1211.21323-linux-amd64.tar.zst`).
-
-## Source (AGPL §13)
-Corresponding source: upstream https://github.com/fluxerapp/fluxer at the tag
-`fluxer-release@2026.1211.21323` (commit 506ff4b13bdfb99083528349f93ae8c495844063),
-plus the modifications in this branch.
+- `Dockerfile` — the prebuilt upstream image (tag pinned in the file), plus two overlays:
+  - `static/` — the rebranded built web app: Zuno name in every language, Zuno mascot logo,
+    default avatars and badge art, blue Zuno colours, and the optional **Phoenix** style
+    (red-orange, selectable in Settings → Appearance → Zuno style).
+  - `server/` — API text, error and email strings with the Zuno name.
+- `tools/` — the scripts that produce both overlays from the upstream release files:
+  `rebrand3.py` (web; brand colour, alt edition name and colour are parameters),
+  `brand_assets.py` (icons, wordmark, avatars from the mascot), `rebrand_server.py` (API text),
+  `zuno-theme.css` / `zuno-theme.js` (runtime Zuno/Phoenix switch, credit line).
 
 ## Hosting
-Render free web service (Docker), `FLUXER_EDGE_MODE=proxy` on port 8080, external
-PostgreSQL (Neon free) via `FLUXER_POSTGRES_URL`, search/voice/link previews off.
-All settings are Render environment variables; no secrets in this repo.
+One Render free web service (Docker), proxy mode on port 8080, external PostgreSQL (Neon free).
+All settings are Render environment variables; no secrets are kept in this repo.
+Search, voice and link previews are off; uploads live on the container disk.
+
+## License
+AGPL-3.0-or-later, same as upstream. This branch is the corresponding source of what runs.

@@ -1,4 +1,5 @@
-# Zuno = official prebuilt Fluxer (AGPL-3.0-or-later, https://github.com/fluxerapp/fluxer)
-# with the web app's built files rebranded to Zuno (see tools/rebrand.py). Nothing is compiled here.
+# Zuno server + web. Prebuilt upstream image, unchanged binaries; only built web files and
+# API text/locale files are overlaid (made by tools/rebrand3.py and tools/rebrand_server.py).
 FROM ghcr.io/fluxerapp/fluxer:2026.1211.21323
 COPY static/ /opt/fluxer/current/app/static/
+COPY server/ /opt/fluxer/current/
