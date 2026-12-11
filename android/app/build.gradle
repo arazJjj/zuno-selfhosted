@@ -5,7 +5,6 @@ plugins {
 android {
     namespace 'chat.zuno.phoenix'
     compileSdk 34
-    ndkVersion System.getenv("ANDROID_NDK_VERSION") ?: "26.3.11579264"
 
     defaultConfig {
         applicationId "chat.zuno.phoenix"

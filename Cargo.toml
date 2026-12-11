@@ -12,7 +12,7 @@ crate-type = ["cdylib", "rlib"]
 path = "src/lib.rs"
 
 [dependencies]
-slint = { version = "1.9", features = ["backend-android-activity-06"] }
+slint = { version = "1.19", default-features = false, features = ["std", "compat-1-2", "backend-android-activity-06"] }
 ureq = { version = "2.12", default-features = false, features = ["tls", "json"] }
 tungstenite = { version = "0.24", features = ["rustls-tls-webpki-roots"] }
 rustls = { version = "0.23", default-features = false, features = ["ring", "std", "tls12", "logging"] }
@@ -21,7 +21,7 @@ serde_json = "1"
 libc = "0.2"
 
 [build-dependencies]
-slint-build = "1.9"
+slint-build = "1.19"
 
 [profile.release]
 opt-level = "s"
