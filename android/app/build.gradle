@@ -1,0 +1,41 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'chat.zuno.phoenix'
+    compileSdk 34
+    ndkVersion System.getenv("ANDROID_NDK_VERSION") ?: "26.3.11579264"
+
+    defaultConfig {
+        applicationId "chat.zuno.phoenix"
+        minSdk 26
+        targetSdk 34
+        versionCode Integer.parseInt(System.getenv("PHOENIX_VERSION_CODE") ?: "1")
+        versionName "0.1." + (System.getenv("PHOENIX_VERSION_CODE") ?: "1")
+        ndk { abiFilters 'arm64-v8a' }
+    }
+
+    signingConfigs {
+        release {
+            storeFile file(System.getenv("PHOENIX_KEYSTORE") ?: "phoenix-release.p12")
+            storePassword System.getenv("PHOENIX_KEYSTORE_PASSWORD") ?: "android"
+            keyAlias System.getenv("PHOENIX_KEY_ALIAS") ?: "phoenix"
+            keyPassword System.getenv("PHOENIX_KEY_PASSWORD") ?: "android"
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            shrinkResources false
+            signingConfig signingConfigs.release
+        }
+    }
+
+    packagingOptions {
+        jniLibs {
+            useLegacyPackaging true
+        }
+    }
+}
