@@ -1,7 +1,7 @@
 # Zuno text-only build for Render (one container, 512 MB).
 # Based on Stoat (stoat.chat), AGPL-3.0. Voice/video and file uploads are off.
-FROM ghcr.io/stoatchat/api:v0.16.5 AS api
-FROM ghcr.io/stoatchat/events:v0.16.5 AS events
+FROM ghcr.io/stoatchat/api:v0.16.6 AS api
+FROM ghcr.io/stoatchat/events:v0.16.6 AS events
 FROM docker.io/library/caddy:2 AS caddy
 FROM docker.io/library/debian:trixie-slim AS ssl
 RUN apt-get update && apt-get install -y --no-install-recommends libssl3t64 && rm -rf /var/lib/apt/lists/*
