@@ -2,33 +2,8 @@
 html{--zuno-brand:#1AC6FF;--zuno-logo-bg:#1AC6FF;
   --instance-brand-primary:#1AC6FF!important;--instance-brand-secondary:#0F9FD3!important;
   --instance-brand-primary-light:#A9EAFF!important;--instance-brand-primary-foreground:#1AC6FF!important}
-html[data-zuno-edition="phoenix"]{--zuno-brand:#D0422C;--zuno-logo-bg:#D0422C;
-  --instance-brand-primary:#D0422C!important;--instance-brand-secondary:#AE3420!important;
-  --instance-brand-primary-light:#F6B9AC!important;--instance-brand-primary-foreground:#EE5A41!important}
-/* Phoenix = lighter, quicker UI: short transitions, no backdrop blur */
-html[data-zuno-edition="phoenix"] *,html[data-zuno-edition="phoenix"] ::before,html[data-zuno-edition="phoenix"] ::after{
-  transition-duration:.08s!important;transition-delay:0s!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
-html[data-zuno-edition="phoenix"] [role="dialog"],html[data-zuno-edition="phoenix"] [class*="modal" i],html[data-zuno-edition="phoenix"] [class*="popout" i]{animation-duration:.08s!important}
 /* no App Store / Google Play nag bar */
 [data-flx^="app.app-layout.nagbars.mobile-app-nagbar"]{display:none!important}
-/* edition picker (Settings > Appearance) */
-.zuno-ed{margin:16px 0 4px}
-.zuno-ed-title{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.02em;color:var(--text-primary-muted,var(--text-secondary,#9aa));margin-bottom:8px}
-.zuno-ed-row{display:flex;gap:12px;flex-wrap:wrap}
-.zuno-ed-btn{display:flex;align-items:center;gap:10px;padding:8px 14px 8px 8px;border-radius:12px;border:2px solid transparent;
-  background:var(--background-secondary,rgba(127,127,127,.12));color:var(--text-primary,inherit);font:inherit;font-weight:600;cursor:pointer}
-.zuno-ed-btn[aria-checked="true"]{border-color:var(--zuno-brand)}
-.zuno-ed-btn svg{width:32px;height:32px;flex:none}
-.zuno-ed-note{font-size:12px;margin-top:6px;color:var(--text-primary-muted,var(--text-secondary,#9aa))}
-/* welcome popup */
-.zuno-welcome{position:fixed;inset:0;z-index:2147483000;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.55)}
-.zuno-welcome-card{width:min(340px,88vw);border-radius:20px;padding:28px 24px 20px;text-align:center;color:#fff;
-  box-shadow:0 18px 50px rgba(0,0,0,.45);animation:zunoPop .16s ease-out}
-.zuno-welcome-card svg{width:96px;height:96px;display:block;margin:0 auto 14px}
-.zuno-welcome-card h2{margin:0 0 6px;font-size:22px;font-weight:800;color:#fff}
-.zuno-welcome-card p{margin:0 0 18px;font-size:14px;opacity:.92;color:#fff}
-.zuno-welcome-card button{min-width:120px;padding:10px 18px;border:0;border-radius:10px;background:#fff;font:inherit;font-weight:700;cursor:pointer}
-@keyframes zunoPop{from{transform:scale(.94);opacity:0}to{transform:none;opacity:1}}
 /* license credit */
 .zuno-credit{font-size:11px;line-height:1.4;padding:8px 10px;color:var(--text-primary-muted,var(--text-secondary,#9aa))}
 .zuno-credit a{color:inherit;text-decoration:underline}

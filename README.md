@@ -8,13 +8,13 @@ Zuno is based on Fluxer, AGPL-3.0 — source: https://github.com/arazJjj/zuno-se
 ## What is in this branch
 - `Dockerfile` — the prebuilt upstream image (tag pinned in the file), plus two overlays:
   - `static/` — the rebranded built web app: Zuno name in every language, Zuno mascot logo,
-    default avatars and badge art, blue Zuno colours, and the optional **Phoenix** style
-    (red-orange, selectable in Settings → Appearance → Zuno style).
+    default avatars and badge art, blue Zuno colours, credit line in Settings.
   - `server/` — API text, error and email strings with the Zuno name.
 - `tools/` — the scripts that produce both overlays from the upstream release files:
-  `rebrand3.py` (web; brand colour, alt edition name and colour are parameters),
+  `rebrand3.py` (web; brand colour is a parameter; an alternate colour edition exists behind
+  `--with-alt` and is OFF in this build),
   `brand_assets.py` (icons, wordmark, avatars from the mascot), `rebrand_server.py` (API text),
-  `zuno-theme.css` / `zuno-theme.js` (runtime Zuno/Phoenix switch, credit line).
+  `zuno-theme.css` / `zuno-theme.js` (brand colours, icon swaps, credit line).
 
 ## Hosting
 One Render free web service (Docker), proxy mode on port 8080, external PostgreSQL (Neon free).

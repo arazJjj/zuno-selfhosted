@@ -14,7 +14,7 @@ ap = argparse.ArgumentParser()
 ap.add_argument("src"); ap.add_argument("out")
 ap.add_argument("--brand", default=BA.EDITIONS["zuno"])
 ap.add_argument("--alt-name", default="phoenix"); ap.add_argument("--alt", default=BA.EDITIONS["phoenix"])
-ap.add_argument("--no-alt", action="store_true")
+ap.add_argument("--with-alt", action="store_true", help="also ship the alt edition (off by default)")
 A = ap.parse_args()
 SRC, OUT = pathlib.Path(A.src), pathlib.Path(A.out)
 HERE = pathlib.Path(__file__).resolve().parent
@@ -57,7 +57,7 @@ for k, b in texts.items():
 print("replacements:", stats)
 
 # 3. html / manifest
-alt_js = "" if A.no_alt else ""
+alt_js = "" if (not A.with_alt) else ""
 def edit(k, f): texts[k] = f(texts[k].decode()).encode()
 HEAD_INJECT = ('<meta name="zuno-web" content="%s">'
                '<link rel="stylesheet" href="{{STATIC_CDN_ENDPOINT}}/web/zuno-theme.css">'
@@ -99,7 +99,7 @@ print("changed text files:", nfiles)
 # 5. icons + edition artwork
 W = OUT / "web"; W.mkdir(exist_ok=True)
 BA.make_edition(W, "zuno", A.brand)
-if not A.no_alt: BA.make_edition(W, A.alt_name, A.alt)
+if not (not A.with_alt): BA.make_edition(W, A.alt_name, A.alt)
 for s, dst in ((192, "android-chrome-192x192.png"), (512, "android-chrome-512x512.png"), (180, "apple-touch-icon.png"),
                (32, "favicon-32x32.png"), (16, "favicon-16x16.png"), (192, "mstile-150x150.png")):
     shutil.copy(W / f"zuno-icon-{s}.png", W / dst)
@@ -151,10 +151,14 @@ for name in ("f700b45736c6ff29.webp", "08e78ec3f1e26d7f.avif"):
 for f in ("zuno-theme.css", "zuno-theme.js"):
     t = (HERE / f).read_text()
     t = t.replace("__BRAND__", A.brand).replace("__ALT__", A.alt).replace("__ALTNAME__", A.alt_name)
-    t = t.replace("__HAS_ALT__", "false" if A.no_alt else "true").replace("__AVMAP__", json.dumps(av_map))
+    t = t.replace("__HAS_ALT__", "false" if (not A.with_alt) else "true").replace("__AVMAP__", json.dumps(av_map))
     t = t.replace("__MASCOT_D__", MASCOT_D)
+    if f.endswith(".css") and not A.with_alt:   # alt edition off: drop its rules entirely
+        t = re.sub(r'/\* Phoenix[^*]*\*/\n', "", t)
+        t = re.sub(r'(?s)html\[data-zuno-edition[^{]*\{[^}]*\}\n?', "", t)
+        t = re.sub(r'(?s)/\* edition picker.*?(?=/\* license credit)', "", t)
     (W / f).write_text(t)
-if not A.no_alt:
+if not (not A.with_alt):
     m = json.loads(texts["manifest.json"].decode())
     for ic in m.get("icons", []):
         sz = re.search(r"(\d+)x\d+", ic["src"]); sz = sz.group(1) if sz else "512"
