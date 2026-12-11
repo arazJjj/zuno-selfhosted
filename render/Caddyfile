@@ -14,8 +14,18 @@
 		reverse_proxy 127.0.0.1:14703
 	}
 	route {
+		# index.html, SPA routes, serviceWorker.js and the manifest must always be revalidated
+		# so browsers pick up a new deploy (and a new service worker) right away.
+		@nocache not path /assets/*
+		header @nocache Cache-Control "no-cache"
+		header /manifest.webmanifest Content-Type "application/manifest+json"
 		root * /srv/web
-		try_files {path} /index.html
+		# missing hashed assets get a real 404 instead of index.html
+		@spa {
+			not path /assets/*
+			not file
+		}
+		rewrite @spa /index.html
 		file_server
 	}
 }

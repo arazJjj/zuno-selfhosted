@@ -49,6 +49,7 @@ find /srv/web -type f \( -name '*.js' -o -name '*.html' \) -exec sed -i \
   -e "s#\"__VITE_MEDIA_URL__\"#void 0#g" \
   -e "s#\"__VITE_PROXY_URL__\"#void 0#g" \
   -e "s#\"__VITE_GIFBOX_URL__\"#void 0#g" \
+  -e "s#\"__VITE_GIFBOX_API_KEY__\"#void 0#g" \
   -e "s#\"__VITE_RNNOISE_WORKLET_CDN_URL__\"#void 0#g" {} +
 
 redis-server --save "" --appendonly no --maxmemory 32mb --daemonize yes
