@@ -529,37 +529,54 @@ fn dm_name(c: &Value) -> String {
     }
 }
 
-fn arrange_guild_channels(list: &[Value]) -> Vec<ChannelItem> {
-    let pos = |c: &Value| c["position"].as_i64().unwrap_or(0);
-    let text_like = |c: &Value| matches!(c["type"].as_i64(), Some(0) | Some(5));
-    let mut cats: Vec<&Value> = list.iter().filter(|c| c["type"].as_i64() == Some(4)).collect();
-    cats.sort_by_key(|c| (pos(c), snowflake_key(c["id"].as_str().unwrap_or_default())));
-    let children = |parent: Option<&str>| {
-        let mut v: Vec<&Value> = list
-            .iter()
-            .filter(|c| text_like(c) && c["parent_id"].as_str() == parent)
-            .collect();
-        v.sort_by_key(|c| (pos(c), snowflake_key(c["id"].as_str().unwrap_or_default())));
-        v
-    };
-    let to_item = |c: &Value| ChannelItem {
+fn chan_pos(c: &Value) -> i64 {
+    c["position"].as_i64().unwrap_or(0)
+}
+
+fn chan_text_like(c: &Value) -> bool {
+    matches!(c["type"].as_i64(), Some(0) | Some(5))
+}
+
+fn chan_sort_key(c: &Value) -> (i64, (usize, String)) {
+    (chan_pos(c), snowflake_key(c["id"].as_str().unwrap_or_default()))
+}
+
+fn chan_item(c: &Value) -> ChannelItem {
+    ChannelItem {
         id: c["id"].as_str().unwrap_or_default().into(),
         name: c["name"].as_str().unwrap_or("channel").into(),
         kind: c["type"].as_i64().unwrap_or(0) as i32,
         header: false,
-    };
-    let mut out: Vec<ChannelItem> = children(None).into_iter().map(to_item).collect();
+    }
+}
+
+fn chan_children<'a>(list: &'a [Value], parent: Option<&str>) -> Vec<&'a Value> {
+    let mut v: Vec<&'a Value> = list
+        .iter()
+        .filter(|c| chan_text_like(c) && c["parent_id"].as_str() == parent)
+        .collect();
+    v.sort_by_key(|c| chan_sort_key(c));
+    v
+}
+
+fn arrange_guild_channels(list: &[Value]) -> Vec<ChannelItem> {
+    let mut cats: Vec<&Value> = list.iter().filter(|c| c["type"].as_i64() == Some(4)).collect();
+    cats.sort_by_key(|c| chan_sort_key(c));
+    let mut out: Vec<ChannelItem> = chan_children(list, None).into_iter().map(chan_item).collect();
     // Channels whose parent category is unknown still show up.
     let cat_ids: Vec<&str> = cats.iter().filter_map(|c| c["id"].as_str()).collect();
-    for c in list.iter().filter(|c| text_like(c)) {
+    for c in list.iter() {
+        if !chan_text_like(c) {
+            continue;
+        }
         if let Some(p) = c["parent_id"].as_str() {
             if !cat_ids.contains(&p) {
-                out.push(to_item(c));
+                out.push(chan_item(c));
             }
         }
     }
     for cat in cats {
-        let kids = children(cat["id"].as_str());
+        let kids = chan_children(list, cat["id"].as_str());
         if kids.is_empty() {
             continue;
         }
@@ -569,7 +586,7 @@ fn arrange_guild_channels(list: &[Value]) -> Vec<ChannelItem> {
             kind: 4,
             header: true,
         });
-        out.extend(kids.into_iter().map(to_item));
+        out.extend(kids.into_iter().map(chan_item));
     }
     out
 }

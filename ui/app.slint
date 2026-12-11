@@ -159,7 +159,7 @@ export component AppWindow inherits Window {
     callback logout();
 
     public function scroll-to-bottom() {
-        msgs.viewport-y = min(0px, msgs.visible-height - msgs.viewport-height);
+        msgs.content-y = min(0px, msgs.visible-height - msgs.content-height);
     }
 
     // ---------- Welcome ----------
@@ -228,7 +228,7 @@ export component AppWindow inherits Window {
             Text { text: "Password"; color: Palette.muted; font-size: 13px; }
             LineEdit {
                 text <=> root.password;
-                input-type: password;
+                input-type: InputType.password;
                 placeholder-text: "Password";
                 accepted => { root.login(); }
             }
