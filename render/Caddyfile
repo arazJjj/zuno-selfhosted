@@ -1,0 +1,21 @@
+{
+	admin off
+	auto_https off
+}
+:{$PORT} {
+	route /api* {
+		uri strip_prefix /api
+		reverse_proxy 127.0.0.1:14702 {
+			header_down Location "^/" "/api/"
+		}
+	}
+	route /ws {
+		uri strip_prefix /ws
+		reverse_proxy 127.0.0.1:14703
+	}
+	route {
+		root * /srv/web
+		try_files {path} /index.html
+		file_server
+	}
+}
