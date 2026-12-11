@@ -88,7 +88,7 @@
     document.querySelectorAll('[data-flx="app.desktop-settings-view.footer-content"],[data-flx="app.mobile-settings-components.mobile-settings-list.footer"]').forEach((f) => {
       if (f.querySelector(".zuno-credit")) return;
       const c = document.createElement("div"); c.className = "zuno-credit";
-      c.innerHTML = 'Zuno is based on Fluxer, AGPL-3.0 · <a href="https://github.com/arazJjj/zuno-selfhosted/tree/fluxer" target="_blank" rel="noopener">source</a>';
+      c.innerHTML = 'Zuno is based on Fluxer, AGPL-3.0 · <a href="https://github.com/fluxerapp/fluxer" target="_blank" rel="noopener">https://github.com/fluxerapp/fluxer</a>';
       f.appendChild(c);
     });
   };

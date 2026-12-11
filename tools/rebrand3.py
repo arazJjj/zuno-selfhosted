@@ -56,6 +56,21 @@ for k, b in texts.items():
     texts[k] = s.encode("utf-8")
 print("replacements:", stats)
 
+# 1b. user-visible Fluxer links (download / homepage / docs / store buttons) -> this Zuno instance.
+#     Link-recognition lists (fluxer.gg invites etc.) and the legal name are left alone.
+ZUNO_URL = "https://zunochat-app.onrender.com"
+LINKS = [('stable:"https://fluxer.com/download"', f'stable:"{ZUNO_URL}"'),
+         ('bX:"https://fluxer.com"', f'bX:"{ZUNO_URL}"'),
+         ('b="fluxer.dev",y=`https://${b}`', 'b="zunochat-app.onrender.com",y=`https://${b}`'),
+         ('rm:"https://play.google.com/store/apps/details?id=com.fluxer"', f'rm:"{ZUNO_URL}"')]
+for k, b in texts.items():
+    s = b.decode("utf-8", "replace") if any(a.encode() in b for a, _ in LINKS) else None
+    if s is None: continue
+    for a, z in LINKS:
+        if a in s: s = s.replace(a, z); stats["links"] = stats.get("links", 0) + 1
+    texts[k] = s.encode("utf-8")
+print("links:", stats.get("links", 0))
+
 # 3. html / manifest
 alt_js = "" if (not A.with_alt) else ""
 def edit(k, f): texts[k] = f(texts[k].decode()).encode()
